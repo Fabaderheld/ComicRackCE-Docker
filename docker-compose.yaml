@@ -1,0 +1,25 @@
+version: '3.8'
+
+services:
+  comicrack:
+    build: .
+    container_name: comicrack-selkies
+    #entrypoint: ["/bin/bash"]
+    #stdin_open: true
+    #tty: true
+    ports:
+      - "8999:3001"
+    environment:
+      - DISPLAY=:99
+      - WINEPREFIX=/data/.wine
+      - NEED_REBUILD=1
+    volumes:
+      - comicrack-data:/data
+      - comics:/comics
+    restart: unless-stopped
+
+volumes:
+  comicrack-data:
+    driver: local
+  comics:
+    driver: local
