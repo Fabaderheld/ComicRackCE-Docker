@@ -1,5 +1,3 @@
-version: '3.8'
-
 services:
   comicrack:
     build: .
@@ -10,12 +8,18 @@ services:
     ports:
       - "8999:3001"
     environment:
-      - DISPLAY=:99
+      #- DISPLAY=:99
+      #- PUID=1000
+      #- PGID=1000
       - WINEPREFIX=/data/.wine
       - NEED_REBUILD=1
+      - SELKIES_IS_MANUAL_RESOLUTION_MODE=true
+      - SELKIES_MANUAL_WIDTH=1920
+      - SELKIES_MANUAL_HEIGHT=1080
     volumes:
-      - comicrack-data:/data
-      - comics:/comics
+      - ./comicrack-data:/data
+      - ./comics:/comics
+      - ./config:/config
     restart: unless-stopped
 
 volumes:

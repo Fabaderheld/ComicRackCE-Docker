@@ -1,0 +1,7 @@
+#!/bin/sh
+
+# (optional) keep the default terminal if you still want it
+st &
+
+# start ComicRackCE
+bash /opt/start-comicrack.sh &

@@ -32,7 +32,7 @@ RUN dpkg --add-architecture i386 && \
 
 # --- Wine environment --------------------------------------------------------
 ENV WINEPREFIX=/data/.wine
-ENV DISPLAY=:99
+#ENV DISPLAY=:99
 
 # Create persistent mount points
 RUN mkdir -p /data /comics && \
@@ -51,5 +51,8 @@ RUN mkdir -p /data /comics && chmod -R 777 /data /comics
 
 
 # --- Copy startup script into correct autostart location ---
-COPY root/ /root/
-RUN chmod +x /root/defaults/autostart
+COPY root/ /
+COPY opt/start-comicrack.sh /opt/
+
+RUN chmod +x /opt/start-comicrack.sh /defaults/autostart
+
